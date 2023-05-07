@@ -10,7 +10,7 @@ Wiki pages will cover two topics:
 It is not required to read about project's structure in order to develop a new action.
 
 ## Roadmap
-What I'd like to do to update this repo.
+Plan to update this repo.
 - [ ] Technical description: how robot model classes and action classes interact.
 - [ ] Technical description: exchanging messages with the ROS network.
 - [ ] Actions implementation: derive Action class and write a new action.  
