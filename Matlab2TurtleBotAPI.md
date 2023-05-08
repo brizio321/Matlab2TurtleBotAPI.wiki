@@ -1,4 +1,3 @@
-# Matlab2TurtleBotAPI
 ## Why
 Using ROS Toolbox we can develop in Matlab new actions to be performed by a robot (or a group of robots) running ROS.
 Anyway, the usage of this package requires some ROS knowledge. Goal of this software interface is to reduce as much as possible the amount of necessary ROS concepts to implement new actions for the TurtleBot3 series of mobile robot.
