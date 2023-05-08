@@ -7,3 +7,9 @@ The two hierarchies (the one modeling robots, the other defining actions) are li
 <img src="https://user-images.githubusercontent.com/101990157/236799587-c70c0b9f-df08-4889-99a0-88f9eefaef82.png" width="50%" height="50%"/>
 
 Even though the first class hierarchy covers physical descriptions just for TurtleBot3 series, the adopted structure is flexible enough to be extended and (eventually) supports others wheeled mobile robots.
+
+---
+
+## ROSTalker
+All communications exchanged between Matlab and ROS network are managed by **ROSTalker** class. ROSTalker provides a set of methods to connect Matlab and ROS, transmit signals to control actuators or retrieve data from sensors; behind the scenes, it uses ROS Toolbox to send/receive messages. <br>
+If you define a new action for your robot using just the ROS Toolbox, you need to care about how each message is exchanged: you have to create *publishers* and *subscribers*, link them to the correct ROS *topic*, fill *message objects* with sent/receive data. ROSTalker class does all for you, providing a set of methods ready to be used. Of course the list of available method does not cover all the operations achievable using plain ROS Toolbox; anyway, all the fundamentals are supported: setting speed, read odometry information and acquire LDS measurements. 
