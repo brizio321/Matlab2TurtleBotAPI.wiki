@@ -15,6 +15,19 @@ All communications exchanged between Matlab and ROS network are managed by **ROS
 If you define a new action for your robot using just the ROS Toolbox, you need to care about how each message is exchanged: you have to create *publishers* and *subscribers*, link them to the correct ROS *topic*, fill *message objects* with sent/receive data. ROSTalker class does all for you, providing a set of methods ready to be used. Of course the list of available method does not cover all the operations achievable using plain ROS Toolbox; anyway, all the fundamentals are supported: setting speed, read odometry information and acquire LDS measurements.
 
 ### Manage Matlab-ROS connection
+To interact with other ROS components, Matlab need to set up a connection toward ROS network. <br>
+ROSTalker class offers a couple of methods to open and close the connection between Matlab and ROS; they are:
+1. **openConnection(String ip)**
+2. **closeConnection()**
+
+A new connection must be established before starting any kind of interaction with a TurtleBot. The *ip address* **openConnection**
+method *asks for* is the *address of the computer/sbc running the **ROS Master** node*.<br>
+*The ROS Master node, in a ROS1 network, is the process tracking information about which ROS processes are in execution over the whole network, on which device each process is running, and how a process contributes to network activities.* To contribute means these processes are either sharing information measured by a sensor or waiting for signals to control actuators. <br>
+The ROS Master can run directly on a robot's sbc, or it can be launched from an external computer (obviously with ROS installed) 
+sharing the same robot's network (wired or wireless makes no difference). To launch it independently on a second computer open a new
+terminal and launch the **roscore** command before any robot is turned on.<br>
+After all actions are performed and there's nothing left to do with our robots, call closeConnection method to drop off the connection
+between Matlab and the ROS network.
 
 ### Control actuators
 ROSTalker class provides three methods to control TurtleBot's motors or reset information related to them. <br>
