@@ -19,10 +19,17 @@ If you define a new action for your robot using just the ROS Toolbox, you need t
 ### Control actuators
 ROSTalker class provides three methods to control TurtleBot's motors or reset information related to them. <br>
 These methods are:
-1. setSpeed(v, w): it receives in input target cruising and an angular speeds to make the robot move; note that Differential Drive is TurtleBot's kinematic model, but it is controlled as an Unicycle.
-2. stop(): use this method to stop the robot;
-3. restOdometry(): this method just reset odometry-based robot state, so localization and speed estimation obtained integrating wheel's circular motion over operative time.
+1. **setSpeed(v, w)**: it receives in input target cruising and an angular speeds to make the robot move; note that Differential Drive is TurtleBot's kinematic model, but it is controlled as an Unicycle.
+2. **stop()**: use this method to stop the robot;
+3. **restOdometry()**: this method just reset odometry-based robot state, so localization and speed estimation obtained integrating wheel's circular motion over operative time.
 
 ### Retrieve data
+A series of methods to read messages from TurtleBot is available. All the methods have the same name structure **read(*topic*)**, where *topic* express which information you are asking for. At the moment of writing this wiki, four read methods can be called:
+1. **read*Odometry*()**: return a ROS message containing pose and speed estimated integrating wheels' circular motion over time;
+2. **read*Scan*()**: return a ROS message enclosing LDS measurements;
+3. **read*Imu*()**: return a ROS message keeping pose, speed and acceleration estimation calculated through IMU sensor;
+4. **read*CoordinateTf*()**: return a ROS message storing the cooridnate transformations between sensors over TurtleBot's structure.
+All **read(*topic*)** methods return a *ROS message*, a data structure. **A set of static classes is available to extract data of interest from each type of message in a ready-to-use format.**
+
 ### The role of utility classes
 ### Simulation
