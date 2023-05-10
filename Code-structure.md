@@ -13,8 +13,16 @@ Even though the first class hierarchy covers physical descriptions just for Turt
 ## ROSTalker
 All communications exchanged between Matlab and ROS network are managed by **ROSTalker** class. ROSTalker provides a set of methods to connect Matlab and ROS, transmit signals to control actuators or retrieve data from sensors; behind the scenes, it uses ROS Toolbox to send/receive messages. <br>
 If you define a new action for your robot using just the ROS Toolbox, you need to care about how each message is exchanged: you have to create *publishers* and *subscribers*, link them to the correct ROS *topic*, fill *message objects* with sent/receive data. ROSTalker class does all for you, providing a set of methods ready to be used. Of course the list of available method does not cover all the operations achievable using plain ROS Toolbox; anyway, all the fundamentals are supported: setting speed, read odometry information and acquire LDS measurements.
+
 ### Manage Matlab-ROS connection
+
 ### Control actuators
+ROSTalker class provides three methods to control TurtleBot's motors or reset information related to them. <br>
+These methods are:
+1. setSpeed(v, w): it receives in input target cruising and an angular speeds to make the robot move; note that Differential Drive is TurtleBot's kinematic model, but it is controlled as an Unicycle.
+2. stop(): use this method to stop the robot;
+3. restOdometry(): this method just reset odometry-based robot state, so localization and speed estimation obtained integrating wheel's circular motion over operative time.
+
 ### Retrieve data
 ### The role of utility classes
 ### Simulation
