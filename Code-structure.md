@@ -29,6 +29,7 @@ A series of methods to read messages from TurtleBot is available. All the method
 2. **read*Scan*()**: return a ROS message enclosing LDS measurements;
 3. **read*Imu*()**: return a ROS message keeping pose, speed and acceleration estimation calculated through IMU sensor;
 4. **read*CoordinateTf*()**: return a ROS message storing the cooridnate transformations between sensors over TurtleBot's structure.
+
 All **read(*topic*)** methods return a *ROS message*, a data structure. **A set of static classes is available to extract data of interest from each type of message in a ready-to-use format.**
 
 ### The role of utility classes
