@@ -4,6 +4,7 @@ So, **Action** is the base-class for a hierarchy of possible actions/activities/
 ![ActionClass](https://github.com/brizio321/Matlab2TurtleBotAPI/assets/101990157/72aa70c4-36b0-4098-a563-3815a57bc5b9)
 
 Before to write a new Action sub-class, let's check out what each attribute represents, which are the abstract methods that must be implemented in the new sub-class and what is the role of all these methods listed in the class-diagram.
+
 ---
 
 ## Abstract methods
