@@ -18,7 +18,7 @@ From this example we can gather a general approach to define a new Action. The s
 2. A control loop, a set of small tasks, that helps TurtleBot in pursuing the target goal.
 
 **Action** abstract class relies on this separation. It exposes two abstratc methods that must be implemented by sub-classes. These two are:
-* **loop()**, a method returning a boolean value; it tells if TurtleBot needs to continue execute the control loop or not. Method **loop()** returns *true* whenever goal-reached condition is not already achieved; otherwise, when the action is completed, it returns *false*.
+* **loop()**, a method returning a boolean value; it tells if TurtleBot needs to continue execute the control loop or not. So, method **loop()** returns *true* whenever goal-reached condition is not already achieved; otherwise, when the action is completed, it returns *false*.
 * **execute()**, a method embracing control loop role. Use it to define the set of small ordered tasks that have to be executed periodically to pursue the goal. 
 
 ---
