@@ -8,15 +8,27 @@ Before to write a new Action sub-class, let's check out what each attribute repr
 ---
 
 ## Abstract methods
+Generally, an Action can be interpreted as the effect of repeating a smaller task over time. <br>
+Just to make a simple example, imagine you want your TurtleBot to go straight for $\Delta x$ meters at a constant speed $v$. A possible solution is to periodically execute a set of two tasks:
+1. Check if TurtleBot travelled for $\Delta x$ meters;
+2. If not, tell the TurtleBot to continue its movement with $v$ speed.
+
+From this example we can gather a general approach to define a new Action. The solution is to split the desired action in two steps:
+1. A procedure to verify if TurtleBot reached the target goal;
+2. A control loop, a set of small tasks, that helps TurtleBot in pursuing the target goal.
+
+**Action** abstract class relies on this separation. It exposes two abstratc methods that must be implemented by sub-classes. These two are:
+* **loop()**, a method returning a boolean value; it represents the goal-reached condition. Method **loop()** returns *true* whenever goal-reached condition is not already achieved; otherwise, when the action is completed, it returns *false*.
+* **execute()**, a method embracing control loop role. Use it to define the set of small ordered tasks that have to be executed periodically to pursue the goal. 
 
 ---
 
 ## Attributes derived from Action class
 A new class, which extends *Action* abstract class, allows you to access to some of the attributes of the base-class.<br>
 These attributes are:
-1. **loopRate**, an integer value; it expresses, in hertz, the target execution frequency of ***execute()*** method;
-2. **meanPeriod**, a double; it is the estimed execution period of ***execute()*** method; **meanPeriod** attribute is available and updated during each run of ***execute()*** method;
-3. **talker**, a reference to a ROSTalker object; **talker** is the most important attribute of the group, because it is your bridge toward TurtleBot hardware. Use this attribute to control movements or read sensors' data. Check *Code structure* page to see which operations are supported by ROSTalker. 
+* **loopRate**, an integer value; it expresses, in hertz, the target execution frequency of ***execute()*** method;
+* **meanPeriod**, a double; it is the estimed execution period of ***execute()*** method; **meanPeriod** attribute is available and updated during each run of ***execute()*** method;
+* **talker**, a reference to a ROSTalker object; **talker** is the most important attribute of the group, because it is your bridge toward TurtleBot hardware. Use this attribute to control movements or read sensors' data. Check *Code structure* page to see which operations are supported by ROSTalker. 
 
 ---
 
