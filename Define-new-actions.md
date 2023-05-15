@@ -40,4 +40,7 @@ An example of **postAction()** is stopping the TurtleBot when it reaches the goa
 ---
 
 ## Different methods to execute an Action
+A control loop must be constantly re-executed with a certain frequency. Matlab2TurtleBotAPI provides two ways to do this.
+1. Invoke **startWithRate()** method; this is a **blocking call**, so the Action will be executed but command window will be disabled and no more scripts could be launched until current Action ends. The method **startWithRate()** 
 
+TODO
