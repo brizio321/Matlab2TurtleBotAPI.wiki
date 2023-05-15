@@ -33,8 +33,11 @@ These attributes are:
 ---
 
 ## Pre and Post Action
-
+You may need to complete a task just one time. It could be necessary before the implemented Action starts or as soon as it's completed. These two situations are represented respectively through methods **preAction()** and **postAction()**. <br>
+An example of **preAction()** is the necessity to store TurtleBot's pose before it starts to move. <br>
+An example of **postAction()** is stopping the TurtleBot when it reaches the goal position.
 
 ---
 
 ## Different methods to execute an Action
+
