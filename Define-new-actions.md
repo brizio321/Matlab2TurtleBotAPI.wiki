@@ -1,23 +1,23 @@
 Using Matlab2TurtleBotAPI you can define new activities executable by your TurtleBot. The development of new acitivities is achieved extendig the **Action** abstract class. <br>
-So, **Action** is the base-class for a hierarchy of possible actions/activities/goals that TurtleBot has to complete. *Action* class embraces this role providing a group of attributes and methods to help you develop new sub-classes. The next image shows a (not complete, but sufficient for our purpose) *Action*'s class-diagram.
+So, **Action** is the base-class for a hierarchy of possible actions/activities/goals that TurtleBot has to complete. *Action* class embraces this role providing a group of attributes and methods to help you develop new sub-classes. The next image shows (not completely) the class-diagram of *Action* class.
 
 ![ActionClass](https://github.com/brizio321/Matlab2TurtleBotAPI/assets/101990157/72aa70c4-36b0-4098-a563-3815a57bc5b9)
 
-Before to write a new Action sub-class, let's check out what each attribute represents, which are the abstract methods that must be implemented in the new sub-class and what is the role of all these methods listed in the class-diagram.
+Before writing a new Action sub-class, let's check out what each attribute represents, which are the abstract methods that must be implemented in the new sub-class and what is the role of all these methods listed in the class-diagram.
 
 ---
 
 ## Abstract methods
-Generally, an Action can be interpreted as the effect of repeating a smaller sequence of tasks over time. <br>
-Just to make a simple example, imagine you want your TurtleBot to go straight for $\Delta x$ meters at a constant speed $v$. A possible solution is to periodically execute a set of two tasks:
-1. Check if TurtleBot travelled for $\Delta x$ meters;
-2. If not, tell the TurtleBot to continue its movement with $v$ speed.
+Generally, an Action can be interpreted as the effect of repeating a sequence of small tasks over time. <br>
+Just to make a simple example, suppose your TurtleBot has to go straight for $\Delta x$ meters at a constant speed $v$. A possible approach is the periodical execution of two ordered tasks:
+1. Read TurtleBot's position and check if it has covered $\Delta x$ meters;
+2. If the test fails, continue sending to TurtleBot the target cruising speed $v$.
 
-From this example we can gather a general approach to define a new Action. The solution is to split the desired action in two steps:
-1. A procedure to verify if TurtleBot reached the target goal;
-2. A control loop, a set of small tasks, that helps TurtleBot in pursuing the target goal.
+This example suggests to build the desired action up through two components:
+1. A procedure to verify if TurtleBot reached the **whole** target goal; it means to prove that the action has been completely executed.
+2. A control loop periodically executed; it consists of small ordered tasks guiding TurtleBot in pursuing the target goal.
 
-**Action** abstract class relies on this separation. It exposes two abstratc methods that must be implemented by sub-classes. Those two are:
+**Action** abstract class relies on this structure. It exposes two abstratc methods that must be implemented by sub-classes. Those two are:
 * **loop()**, a method returning a boolean value; it tells if TurtleBot needs to continue execute the control loop or not. So, method **loop()** returns *true* whenever goal-reached condition is not already achieved; otherwise, when the action is completed, it returns *false*.
 * **execute()**, a method embracing control loop role. Use it to define the set of small ordered tasks that have to be executed periodically to pursue the goal. 
 
