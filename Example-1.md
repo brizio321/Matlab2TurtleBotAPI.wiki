@@ -5,12 +5,51 @@ Since currently I don't have a real TurtleBot available, I'm going to test the e
 
 ## Divide the task in an Action-like structure 
 *If you had not already checked out what's the scheme of Action abstract class, please read how to [define new actions](https://github.com/brizio321/Matlab2TurtleBotAPI/wiki/Define-new-actions).*<br>
-First of all, we must describe accurately what the TurtleBot has to do; after that, hoping we gained a clear idea of the whole task, we'll be able to split it up in the four different methods characterizing our new Action sub-class: the couple of mandatory methods **execute()** and **loop()**; the couple of optional ones, **preAction()** and **postAction()**.
+First of all, write down an accurate description of what the TurtleBot has to do. This will help us in splitting up the whole task in the four methods characterizing an Action's sub-class: the couple of mandatory methods **execute()** and **loop()**; the couple of optional ones, **preAction()** and **postAction()**.
 
 The **goal** setted for this first example is easy to **describe**: we want the TurtleBot to **move forward with a constant speed $v$**; the movement has to last **for a finite timespan $\Delta t$**.
 
 **How can we define this task using the four derived methods?**
-1. We need to measure the operative time in order to decide whether to keep moving or not; **preAction()** and **loop()** are the methods useful for this scenario. Using the **preAction()** method a new timer can be fired right before **execute()** method start to be periodically invoked. Reading the timer value in the **loop()** method we will be able to verify the goal-achieved condition (in this case, how much time has passed).
+1. We need to <u>measure the operative time</u> in order to decide whether to keep moving or not; **preAction()** and **loop()** are the methods useful for this scenario. Using the **preAction()** method a new timer can be fired right before **execute()** method start to be periodically invoked. Reading the timer value in the **loop()** method we will be able to verify the goal-achieved condition (in this case, how much time has passed).
 2. We have to keep sending to TurtleBot the control signal to move forward with the target speed $v$. **execute()** method, since it embraces the "control-loop" role, is the right one to implement this simple control strategy. The command can be sent using the attribute **talker** and its methods.
+
+## Create a new Action sub-class
+Let's start defining our new Action sub-class. Make sure Matlab2TurtleBotAPI has been added to your Matlab's path. <br>
+Despite the name of the class, the following snippet of code is a blueprint for each new action you'll implement.
+
+```matlab
+classdef MoveForward < Action
+
+    properties(SetAccess=private, GetAccess=private)
+    end
+
+    methods
+
+        function obj = MoveForward(loopRate, model)
+            obj = obj@Action(loopRate, model);
+        end
+
+        function preAction(obj)
+        end
+
+        function postAction(obj)
+        end
+        
+        function check = loop(obj)
+        end
+
+        function execute(obj)
+        end
+
+    end
+end
+```
+
+As already stated, **loop()** and **execute()** method must be re-implemented by a concrete class. <br>
+On the other hand, **preAction()** and **postAction()** are not required but we'll use them for this example. <br>
+In the constructor, the call to the Action super-class is necessary to instantiate a new object. <br>
+About properties, you are free to change access modifiers as you desire.
+
+## Adding attributes
 
 TODO
