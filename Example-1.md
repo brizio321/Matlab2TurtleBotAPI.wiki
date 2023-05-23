@@ -53,7 +53,7 @@ About properties, you are free to change access modifiers as you desire.
 ## Adding attributes
 Attributes help us storing information in time. An attribute may be:
 * An object we use during the execution; for example, in this case we use a timer to measure operative time;
-* A numerical constant value we need during the execution; now we want the TurtleBot to go on *for a finite timespan $\Delta t$*, so we can store the timespan as an attribute;
+* A numerical constant value we need during the execution; now we want the TurtleBot to go on for a finite timespan $\Delta t$, so we can store the timespan as an attribute;
 * A math function expressing something about the action we are implementing.
 
 To develop this example we store three attributes: two constant values, one for timespan and the other for the constant cruising speed; an (initially) empty attributes to measure operative time through *tic* and *toc* Matlab function.
