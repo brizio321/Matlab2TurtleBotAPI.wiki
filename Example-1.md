@@ -60,7 +60,7 @@ To develop this example we store three attributes: two constant values, one for 
 
 ```matlab
 classdef MoveForward < Action
-
+    
     properties(SetAccess=private, GetAccess=private)
         cruisingSpeed = 0.10; %m/s
 
@@ -68,8 +68,28 @@ classdef MoveForward < Action
         elapsedTime
     end
 
+   ...
+
 end
 ```
+
+## Start measuring operative time
+To measure from how long the action is in execution we can use *tic* and *toc* functions. The attribute *elapsedTime* stores the output value of tic function: that is the starting time. The "timer" must be fired right before **execute()** method start to be periodically invoked. So, we can fire it using the **preAction()** method.
+
+```matlab
+classdef MoveForward < Action
+    ...
+    methods
+        ...
+        function preAction(obj)
+            obj.elapsedTime = tic;
+        end
+        ...
+    end
+end
+```
+
+## Check Action's realization
 
 
 TODO
