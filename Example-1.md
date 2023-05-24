@@ -1,5 +1,4 @@
 # Go straight
-
 In this first example we'll see how to make a TurtleBot move forward for a certain time and with a constant speed. <br>
 Since currently I don't have a real TurtleBot available, I'm going to test the example in a simulated world in *Gazebo*.
 
@@ -141,4 +140,18 @@ end
 ```
 
 ## Create a launch script
-TODO
+Finally, let's create a launch script to execute the developed *Action*. Remember (eventually read about [code structure](https://github.com/brizio321/Matlab2TurtleBotAPI/wiki/Code-structure)) that an Action object always holds a *model object*, which is an object modeling the "physical" structure of the mobile robot used; moreover, an Action object need also a frequency (in Hz) to be created. <br>
+**Most important, pay attention to open and close a connection (using ROSTalker static methods) towards the computer/laptop/robot running ROS Master node.** In my case, since I executed the example in a Gazebo simulation, the Master node is running on localhost.
+
+```matlab
+ROSTalker.openConnection("127.0.0.1");
+
+model = TBBurgerSim("");
+action = MoveForward(4, model);
+
+action.startWithRate();
+
+ROSTalker.closeConnection();
+```
+
+https://github.com/brizio321/Matlab2TurtleBotAPI/assets/101990157/750d5ea0-368f-4675-b5bc-aed0b91de6b0
