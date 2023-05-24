@@ -90,6 +90,54 @@ end
 ```
 
 ## Check Action's realization
+Now, both target timespan and operative time are available as attributes in *MoveForward* class. Also, they're both accessible from **loop()** method, so we can express through it if the goal has been reached or not. As said, **loop()** returns true if *the action is not completed*, false otherwise.
 
+```matlab
+classdef MoveForward < Action
+    ...
+    methods
+        ...
+        function check = loop(obj)
+            check = toc(obj.elapsedTime) < obj.targetTime;
+        end
+        ...
+    end
+end
+```
+
+## Realize the control strategy
+The outcome of this example is to make TurtleBot move forward for a finite time $\Delta t$. This could be obtained implementing a simple control strategy: periodically, for a $\Delta t$ time, communicate to TurtleBot to move with a constant travel speed. <br>
+Target travel speed is stored, as for timepsan, as an attribute. To send/acquire data to/from TurtleBot use the *talker* attribute provided form *Action* super-class.
+
+```matlab
+classdef MoveForward < Action
+    ...
+    methods
+        ...
+        function execute(obj)
+            obj.talker.setSpeed(obj.cruisingSpeed, 0);
+        end
+        ...
+    end
+end
+```
+
+Remember a TurtleBot requires always two velocity: a cruising speed and an angular one. The method *setSpeed(v, w)* accept as first parameter the target cruising speed, as second parameter the target angular speed. [Click here](https://github.com/brizio321/Matlab2TurtleBotAPI/wiki/Code-structure#rostalker) to see more about ROSTalker class.
+
+## Stop at the end
+Last step is to stop the TurtleBot motion when it reaches action's goal. Use **postAction()** method to define tasks that have to be executed just at the end of the whole action.
+
+```matlab
+classdef MoveForward < Action
+    ...
+    methods
+        ...
+        function postAction(obj)
+            obj.talker.setSpeed(0, 0);
+        end
+        ...
+    end
+end
+```
 
 TODO
