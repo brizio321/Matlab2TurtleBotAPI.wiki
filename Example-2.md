@@ -141,7 +141,7 @@ Target travel speed is stored as an attribute. To send/acquire data to/from Turt
 Before applying any kind of control strategy, remember to read the estimed pose. The code is the same as showed for **preAction()** method, except that the pose vector is now directly stored in *pose* attribute.
 
 ```matlab
-classdef MoveForward < Action
+classdef MoveForwardDist < Action
     ...
     methods
         ...
@@ -162,7 +162,7 @@ Remember a TurtleBot requires always two velocity: a cruising speed and an angul
 Last step is to stop the TurtleBot motion when it reaches action's goal. Use **postAction()** method to define tasks that have to be executed just at the end of the whole action.
 
 ```matlab
-classdef MoveForward < Action
+classdef MoveForwardDist < Action
     ...
     methods
         ...
