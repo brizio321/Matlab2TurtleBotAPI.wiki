@@ -186,5 +186,3 @@ action.startWithRate();
 
 ROSTalker.closeConnection();
 ```
-
-https://github.com/brizio321/Matlab2TurtleBotAPI/assets/101990157/750d5ea0-368f-4675-b5bc-aed0b91de6b0
