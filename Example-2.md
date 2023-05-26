@@ -135,11 +135,10 @@ Despite this little difference, for both real and simulated models the coordinat
 
 <img src="https://github.com/brizio321/Matlab2TurtleBotAPI/assets/101990157/52c76e32-5ebb-4157-947b-dc6338b74edd" width="40%" height="40%"/>
 
-# FROM HERE, NEXT PARAGRAPHS ARE UNDER REVISION
-
 ## Realize the control strategy
-The outcome of this example is to make TurtleBot move forward for a finite time $\Delta t$. This could be obtained implementing a simple control strategy: periodically, for a $\Delta t$ time, communicate to TurtleBot to move with a constant travel speed. <br>
-Target travel speed is stored, as for timepsan, as an attribute. To send/acquire data to/from TurtleBot use the *talker* attribute provided form *Action* super-class.
+The outcome of this example is to make TurtleBot move forward covering a distance $\Delta x$. This could be obtained implementing a simple control strategy: periodically, until the distance between start and actual position reaches $\Delta x$ meters, communicate to TurtleBot to move with a constant travel speed. <br>
+Target travel speed is stored as an attribute. To send/acquire data to/from TurtleBot use the *talker* attribute provided form *Action* super-class. <br>
+Before applying any kind of control strategy, remember to read the estimed pose. The code is the same as showed for **preAction()** method, except that the pose vector is now directly stored in *pose* attribute.
 
 ```matlab
 classdef MoveForward < Action
@@ -147,7 +146,10 @@ classdef MoveForward < Action
     methods
         ...
         function execute(obj)
-            obj.talker.setSpeed(obj.cruisingSpeed, 0);
+            poseMsg = obj.talker.readOdometry();
+            [~, obj.pose, ~] = Odometry.poseEstimation( poseMsg );
+
+            obj.talker.setSpeed( obj.v, 0 )
         end
         ...
     end
@@ -180,9 +182,12 @@ Finally, let's create a launch script to execute the developed *Action*. Remembe
 ROSTalker.openConnection("127.0.0.1");
 
 model = TBBurgerSim("");
-action = MoveForward(4, model);
+action = MoveForwardDist(8, model);
 
 action.startWithRate();
 
 ROSTalker.closeConnection();
 ```
+
+https://github.com/brizio321/Matlab2TurtleBotAPI/assets/101990157/7e659ff0-a483-455e-8c9f-acaff5d6a29a
+
