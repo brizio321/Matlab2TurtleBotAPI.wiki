@@ -117,9 +117,25 @@ classdef MoveForwardDist < Action
 end
 ```
 
-#FROM HERE, NEXT PARAGRAPHS ARE UNDER REVISION
+### Quick note about differences between real and simulated Turtlebot:
+In a real scenario, odometry estimates robot's pose integrating wheel motion over time. A three-components vector $[x, y, \theta]^T$ represents robot's pose with respect to an *origin point*. <br>
+* **Gazebo has a fixed origin point**, used to simulate pose estimation obtained through odometry;
+* A **real TurtleBot** places an origin point in the exact position occupied when it start to move. 
 
-**Note about differences between real and simulated Turtlebot:**
+This means that, in real world the origin point can change depending on the occupied position. But the origin *can be resetted* too. <br>
+The possibility to *reset* the origin point is an important difference between using a real TurtleBot and a simulated one in Gazebo. <br>
+The existance of two different classes, *TBBurger* as well as *TBBurgerSim*, is due to the availability of *resetOdometry()* method:
+* If you're dealing with a real model, you'll be able to define (see the launch script paragraph) a model based on *TBBurger* class; also, in your Action sub-class you'll be able to call *obj.talker.resetOdometry()* method to reset odometry estimation.
+* In case you're simulating a TurtleBot, you'll have to create a model based on *TBBurgerSim* class which does not provide *resetOdometry()* method; trying to use TBBurger class to work in a simulation will prompt an error.
+
+Despite this little difference, for both real and simulated models the coordinate system has always the same structure:
+* $x$ positive direction (red arrow) placed according to TurtleBot's front direction;
+* $y$ positive direction (green arrow) defining a $\frac{pi}{2}$ angle with $x$ direction, measured in counter-clockwise direction;
+* $z$ positive direction (blue arrow) obtained as vector product between $x$ and $y$ positive directions.
+
+<img src="https://github.com/brizio321/Matlab2TurtleBotAPI/assets/101990157/52c76e32-5ebb-4157-947b-dc6338b74edd" width="40%" height="40%"/>
+
+# FROM HERE, NEXT PARAGRAPHS ARE UNDER REVISION
 
 ## Realize the control strategy
 The outcome of this example is to make TurtleBot move forward for a finite time $\Delta t$. This could be obtained implementing a simple control strategy: periodically, for a $\Delta t$ time, communicate to TurtleBot to move with a constant travel speed. <br>
