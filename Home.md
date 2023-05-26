@@ -13,7 +13,7 @@ Plan to update this repo.
 - [ ] Technical description: how robot model classes and action classes interact.
 - [ ] Technical description: exchanging messages with the ROS network.
 - [ ] Actions implementation: derive Action class and write a new action.  
-- [ ] Add a couple of example to show clearly how to use this interface.
+- [X] Add a couple of example to show clearly how to use this interface.
 - [ ] Concretize a class to model TurtleBot3 Waffle Pi, adding support to camera sensor.
 
-Roadmap list updated on 07/05/2023.
+Roadmap list updated on 26/05/2023.
