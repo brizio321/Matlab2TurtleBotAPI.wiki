@@ -47,3 +47,8 @@ All **read(*topic*)** methods return a *ROS message*, a data structure. **A set 
 
 ### The role of utility classes
 ### Simulation
+
+---
+
+## Models
+TODO
