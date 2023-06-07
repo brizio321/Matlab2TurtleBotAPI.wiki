@@ -16,4 +16,4 @@ Plan to update this repo.
 - [X] Add a couple of example to show clearly how to use this interface.
 - [ ] Concretize a class to model TurtleBot3 Waffle Pi, adding support to camera sensor.
 
-Roadmap list updated on 26/05/2023.
+Roadmap list updated on 08/06/2023.
